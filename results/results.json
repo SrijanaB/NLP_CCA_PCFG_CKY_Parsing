@@ -1,0 +1,298 @@
+{
+  "config": {
+    "train_frac": 0.9,
+    "max_len": 30,
+    "n_test": 400,
+    "min_count": 2,
+    "horz": 2,
+    "vert": 1,
+    "beam": 0,
+    "backoff": 5.0,
+    "out": "results",
+    "toy": false,
+    "demo": null
+  },
+  "grammar": {
+    "nonterminals": 3006,
+    "binary_rules": 9760,
+    "lexical_rules": 9384,
+    "vocabulary": 5402,
+    "start_symbols": [
+      "ADVP",
+      "FRAG",
+      "NP",
+      "PP",
+      "S",
+      "SBARQ",
+      "SINV",
+      "SQ",
+      "SQ+FRAG^SQ",
+      "X",
+      "X+IN"
+    ]
+  },
+  "parse_failures": 0,
+  "parsed_after_backoff_retry": 21,
+  "coverage_pct": 100.0,
+  "evalb": {
+    "sentences": 309,
+    "labeled_precision": 74.27,
+    "labeled_recall": 74.89,
+    "labeled_f1": 74.58,
+    "unlabeled_precision": 77.92,
+    "unlabeled_recall": 78.58,
+    "unlabeled_f1": 78.25,
+    "complete_match_pct": 15.86,
+    "avg_crossing_brackets": 2.068,
+    "zero_crossing_pct": 45.31,
+    "tagging_accuracy": 91.76
+  },
+  "evalb_per_label": {
+    "NP": {
+      "gold": 2060,
+      "pred": 2079,
+      "matched": 1575,
+      "precision": 75.76,
+      "recall": 76.46,
+      "f1": 76.11
+    },
+    "VP": {
+      "gold": 944,
+      "pred": 955,
+      "matched": 746,
+      "precision": 78.12,
+      "recall": 79.03,
+      "f1": 78.57
+    },
+    "S": {
+      "gold": 622,
+      "pred": 626,
+      "matched": 489,
+      "precision": 78.12,
+      "recall": 78.62,
+      "f1": 78.37
+    },
+    "PP": {
+      "gold": 582,
+      "pred": 582,
+      "matched": 406,
+      "precision": 69.76,
+      "recall": 69.76,
+      "f1": 69.76
+    },
+    "SBAR": {
+      "gold": 167,
+      "pred": 166,
+      "matched": 111,
+      "precision": 66.87,
+      "recall": 66.47,
+      "f1": 66.67
+    },
+    "ADVP": {
+      "gold": 117,
+      "pred": 114,
+      "matched": 73,
+      "precision": 64.04,
+      "recall": 62.39,
+      "f1": 63.2
+    },
+    "ADJP": {
+      "gold": 79,
+      "pred": 73,
+      "matched": 33,
+      "precision": 45.21,
+      "recall": 41.77,
+      "f1": 43.42
+    },
+    "QP": {
+      "gold": 78,
+      "pred": 86,
+      "matched": 60,
+      "precision": 69.77,
+      "recall": 76.92,
+      "f1": 73.17
+    },
+    "WHNP": {
+      "gold": 39,
+      "pred": 38,
+      "matched": 34,
+      "precision": 89.47,
+      "recall": 87.18,
+      "f1": 88.31
+    }
+  },
+  "pp_attachment": {
+    "gold_PPs": 582,
+    "PP_span_recall_pct": 69.76,
+    "attachment_category_accuracy_given_span_pct": 76.35,
+    "NP_vs_VP_attachment_accuracy_pct": 80.47,
+    "spurious_predicted_PPs": 176,
+    "confusion_gold_vs_pred": {
+      "NP->NP": 151,
+      "NP->OTHER": 5,
+      "NP->SPAN-MISSED": 79,
+      "NP->VP": 39,
+      "OTHER->NP": 14,
+      "OTHER->OTHER": 38,
+      "OTHER->SPAN-MISSED": 22,
+      "OTHER->VP": 7,
+      "VP->NP": 27,
+      "VP->OTHER": 4,
+      "VP->SPAN-MISSED": 75,
+      "VP->VP": 121
+    },
+    "error_examples": [
+      {
+        "sentence": "But Coleco bounced back with the introduction of the Cabbage Patch dolls , whose sales hit $ 600 million in 1985 .",
+        "pp": "in 1985",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "But as the craze died , Coleco failed to come up with another winner and filed for bankruptcy-law protection in July 1988 .",
+        "pp": "in July 1988",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "The plan was filed jointly with unsecured creditors in federal bankruptcy court in New York and must be approved by the court .",
+        "pp": "in federal bankruptcy court in New York",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "While he reaffirmed support for the country 's Feb. 25 elections , Ortega indicated that renewed U.S. military aid to the Contras could thwart the balloting .",
+        "pp": "for the country 's Feb. 25 elections",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "A White House spokesman condemned the truce suspension as `` deplorable '' but brushed off talk of renewing military funding for the insurgents .",
+        "pp": "for the insurgents",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "A White House spokesman condemned the truce suspension as `` deplorable '' but brushed off talk of renewing military funding for the insurgents .",
+        "pp": "of renewing military funding for the insurgents",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "The Contra military command , in a statement from Honduras , said Sandinista troops had launched a major offensive against the rebel forces .",
+        "pp": "against the rebel forces",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "The ban on cross-border movement was imposed last month after a massive exodus of emigres to West Germany .",
+        "pp": "to West Germany",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Health officials plan to extend a moratorium on federal funding of research involving fetal-tissue transplants .",
+        "pp": "of research involving fetal-tissue transplants",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "House-Senate conferees approved major portions of a package for more than $ 500 million in economic aid for Poland .",
+        "pp": "for Poland",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "South Africa accused armed Namibian nationalist guerrillas of crossing from bases in neighboring Angola , violating U.N.-supervised peace plans for the territory 's independence from Pretoria .",
+        "pp": "from Pretoria",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "South Africa accused armed Namibian nationalist guerrillas of crossing from bases in neighboring Angola , violating U.N.-supervised peace plans for the territory 's independence from Pretoria .",
+        "pp": "of crossing from bases in neighboring Angola violating U.N.-supervised peace plans for the territory 's independence from Pretoria",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Guerrilla leaders said Pretoria was attempting to sabotage next week 's elections in Namibia .",
+        "pp": "in Namibia",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Beijing 's rulers complained to the former president about U.S. `` interference '' in China 's domestic affairs .",
+        "pp": "about U.S. interference in China 's domestic affairs",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "In his first state of the nation address , Salinas pledged to continue his program of modernization and warned opposition politicians that impeding progress could cost them popular support .",
+        "pp": "of modernization",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "The airline is attempting to show that Israel and West Germany warned the U.S. about the impending attack .",
+        "pp": "about the impending attack",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Sony Corp. completed its tender offer for Columbia Pictures Entertainment Inc. , with Columbia shareholders tendering 99.3 % of all common shares outstanding by the Tuesday deadline .",
+        "pp": "for Columbia Pictures Entertainment Inc.",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Sony Corp. completed its tender offer for Columbia Pictures Entertainment Inc. , with Columbia shareholders tendering 99.3 % of all common shares outstanding by the Tuesday deadline .",
+        "pp": "of all common shares outstanding",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Guber\\/Peters has been locked in litigation with Warner Communications Inc. in an attempt to get out of an exclusive production contract with Warner .",
+        "pp": "with Warner Communications Inc.",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Xerox Corp. has told employees in its Crum & Forster personal insurance operations that it is laying off about 300 people , or 25 % of the staff .",
+        "pp": "of the staff",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "She said the move would result in a after-tax charge of less than $ 4 million to be spread over the next three quarters .",
+        "pp": "of less than $ 4 million",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Sales rose 11 % to 292.32 billion yen from 263.07 billion yen .",
+        "pp": "from 263.07 billion yen",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Net income surged 31 % to 7.63 billion yen from 5.82 billion yen .",
+        "pp": "from 5.82 billion yen",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Demand from Europe and Southeast Asia also grew , but due to increasing production at local plants , overseas sales edged down 2.8 % .",
+        "pp": "at local plants",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Net is expected to rise to 17 billion yen from 12.82 billion yen a year earlier .",
+        "pp": "from 12.82 billion yen a year earlier",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      }
+    ]
+  },
+  "parse_seconds": 55.3
+}
