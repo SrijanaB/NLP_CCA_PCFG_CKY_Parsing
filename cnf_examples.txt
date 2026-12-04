@@ -1,0 +1,254 @@
+===== Example 1: A Lorillard spokewoman said , `` This is an old story .
+--- original tree
+(S
+  (NP (DT A) (NNP Lorillard) (NN spokewoman))
+  (VP
+    (VBD said)
+    (, ,)
+    (`` ``)
+    (S (NP (DT This)) (VP (VBZ is) (NP (DT an) (JJ old) (NN story)))))
+  (. .))
+--- CNF tree (unary collapse + right binarisation, horz=2, vert=1)
+(S
+  (NP^S (DT A) (NP^S|<DT> (NNP Lorillard) (NN spokewoman)))
+  (S|<NP^S>
+    (VP^S
+      (VBD said)
+      (VP^S|<VBD>
+        (, ,)
+        (VP^S|<VBD-,>
+          (`` ``)
+          (S^VP
+            (NP^S+DT This)
+            (VP^S
+              (VBZ is)
+              (NP^VP (DT an) (NP^VP|<DT> (JJ old) (NN story))))))))
+    (. .)))
+--- productions used
+    S -> NP^S S|<NP^S>
+    NP^S -> DT NP^S|<DT>
+    DT -> 'A'
+    NP^S|<DT> -> NNP NN
+    NNP -> 'Lorillard'
+    NN -> 'spokewoman'
+    S|<NP^S> -> VP^S .
+    VP^S -> VBD VP^S|<VBD>
+    VBD -> 'said'
+    VP^S|<VBD> -> , VP^S|<VBD-,>
+    , -> ','
+    VP^S|<VBD-,> -> `` S^VP
+    `` -> '``'
+    S^VP -> NP^S+DT VP^S
+    NP^S+DT -> 'This'
+    VP^S -> VBZ NP^VP
+    VBZ -> 'is'
+    NP^VP -> DT NP^VP|<DT>
+    DT -> 'an'
+    NP^VP|<DT> -> JJ NN
+    JJ -> 'old'
+    NN -> 'story'
+    . -> '.'
+--- recovered after undoing CNF == original: True
+
+===== Example 2: There is no asbestos in our products now . ''
+--- original tree
+(S
+  (NP (EX There))
+  (VP
+    (VBZ is)
+    (NP (DT no) (NN asbestos))
+    (PP (IN in) (NP (PRP$ our) (NNS products)))
+    (ADVP (RB now)))
+  (. .)
+  ('' ''))
+--- CNF tree (unary collapse + right binarisation, horz=2, vert=1)
+(S
+  (NP^S+EX There)
+  (S|<NP^S+EX>
+    (VP^S
+      (VBZ is)
+      (VP^S|<VBZ>
+        (NP^VP (DT no) (NN asbestos))
+        (VP^S|<VBZ-NP^VP>
+          (PP^VP (IN in) (NP^PP (PRP$ our) (NNS products)))
+          (ADVP^VP+RB now))))
+    (S|<NP^S+EX-VP^S> (. .) ('' ''))))
+--- productions used
+    S -> NP^S+EX S|<NP^S+EX>
+    NP^S+EX -> 'There'
+    S|<NP^S+EX> -> VP^S S|<NP^S+EX-VP^S>
+    VP^S -> VBZ VP^S|<VBZ>
+    VBZ -> 'is'
+    VP^S|<VBZ> -> NP^VP VP^S|<VBZ-NP^VP>
+    NP^VP -> DT NN
+    DT -> 'no'
+    NN -> 'asbestos'
+    VP^S|<VBZ-NP^VP> -> PP^VP ADVP^VP+RB
+    PP^VP -> IN NP^PP
+    IN -> 'in'
+    NP^PP -> PRP$ NNS
+    PRP$ -> 'our'
+    NNS -> 'products'
+    ADVP^VP+RB -> 'now'
+    S|<NP^S+EX-VP^S> -> . ''
+    . -> '.'
+    '' -> ''''
+--- recovered after undoing CNF == original: True
+
+===== Example 3: It has no bearing on our work force today .
+--- original tree
+(S
+  (NP (PRP It))
+  (VP
+    (VBZ has)
+    (NP
+      (NP (DT no) (NN bearing))
+      (PP
+        (IN on)
+        (NP (NP (PRP$ our) (NN work) (NN force)) (NP (NN today))))))
+  (. .))
+--- CNF tree (unary collapse + right binarisation, horz=2, vert=1)
+(S
+  (NP^S+PRP It)
+  (S|<NP^S+PRP>
+    (VP^S
+      (VBZ has)
+      (NP^VP
+        (NP^NP (DT no) (NN bearing))
+        (PP^NP
+          (IN on)
+          (NP^PP
+            (NP^NP (PRP$ our) (NP^NP|<PRP$> (NN work) (NN force)))
+            (NP^NP+NN today)))))
+    (. .)))
+--- productions used
+    S -> NP^S+PRP S|<NP^S+PRP>
+    NP^S+PRP -> 'It'
+    S|<NP^S+PRP> -> VP^S .
+    VP^S -> VBZ NP^VP
+    VBZ -> 'has'
+    NP^VP -> NP^NP PP^NP
+    NP^NP -> DT NN
+    DT -> 'no'
+    NN -> 'bearing'
+    PP^NP -> IN NP^PP
+    IN -> 'on'
+    NP^PP -> NP^NP NP^NP+NN
+    NP^NP -> PRP$ NP^NP|<PRP$>
+    PRP$ -> 'our'
+    NP^NP|<PRP$> -> NN NN
+    NN -> 'work'
+    NN -> 'force'
+    NP^NP+NN -> 'today'
+    . -> '.'
+--- recovered after undoing CNF == original: True
+
+===== Example 4: The top money funds are currently yielding well over 9 % .
+--- original tree
+(S
+  (NP (DT The) (JJ top) (NN money) (NNS funds))
+  (VP
+    (VBP are)
+    (ADVP (RB currently))
+    (VP (VBG yielding) (NP (QP (RB well) (IN over) (CD 9)) (NN %))))
+  (. .))
+--- CNF tree (unary collapse + right binarisation, horz=2, vert=1)
+(S
+  (NP^S
+    (DT The)
+    (NP^S|<DT> (JJ top) (NP^S|<DT-JJ> (NN money) (NNS funds))))
+  (S|<NP^S>
+    (VP^S
+      (VBP are)
+      (VP^S|<VBP>
+        (ADVP^VP+RB currently)
+        (VP^VP
+          (VBG yielding)
+          (NP^VP
+            (QP^NP (RB well) (QP^NP|<RB> (IN over) (CD 9)))
+            (NN %)))))
+    (. .)))
+--- productions used
+    S -> NP^S S|<NP^S>
+    NP^S -> DT NP^S|<DT>
+    DT -> 'The'
+    NP^S|<DT> -> JJ NP^S|<DT-JJ>
+    JJ -> 'top'
+    NP^S|<DT-JJ> -> NN NNS
+    NN -> 'money'
+    NNS -> 'funds'
+    S|<NP^S> -> VP^S .
+    VP^S -> VBP VP^S|<VBP>
+    VBP -> 'are'
+    VP^S|<VBP> -> ADVP^VP+RB VP^VP
+    ADVP^VP+RB -> 'currently'
+    VP^VP -> VBG NP^VP
+    VBG -> 'yielding'
+    NP^VP -> QP^NP NN
+    QP^NP -> RB QP^NP|<RB>
+    RB -> 'well'
+    QP^NP|<RB> -> IN CD
+    IN -> 'over'
+    CD -> '9'
+    NN -> '%'
+    . -> '.'
+--- recovered after undoing CNF == original: True
+
+===== Example 5: W.R. Grace holds three of Grace Energy 's seven board seats .
+--- original tree
+(S
+  (NP (NNP W.R.) (NNP Grace))
+  (VP
+    (VBZ holds)
+    (NP
+      (NP (CD three))
+      (PP
+        (IN of)
+        (NP
+          (NP (NNP Grace) (NNP Energy) (POS 's))
+          (CD seven)
+          (NN board)
+          (NNS seats)))))
+  (. .))
+--- CNF tree (unary collapse + right binarisation, horz=2, vert=1)
+(S
+  (NP^S (NNP W.R.) (NNP Grace))
+  (S|<NP^S>
+    (VP^S
+      (VBZ holds)
+      (NP^VP
+        (NP^NP+CD three)
+        (PP^NP
+          (IN of)
+          (NP^PP
+            (NP^NP (NNP Grace) (NP^NP|<NNP> (NNP Energy) (POS 's)))
+            (NP^PP|<NP^NP>
+              (CD seven)
+              (NP^PP|<NP^NP-CD> (NN board) (NNS seats)))))))
+    (. .)))
+--- productions used
+    S -> NP^S S|<NP^S>
+    NP^S -> NNP NNP
+    NNP -> 'W.R.'
+    NNP -> 'Grace'
+    S|<NP^S> -> VP^S .
+    VP^S -> VBZ NP^VP
+    VBZ -> 'holds'
+    NP^VP -> NP^NP+CD PP^NP
+    NP^NP+CD -> 'three'
+    PP^NP -> IN NP^PP
+    IN -> 'of'
+    NP^PP -> NP^NP NP^PP|<NP^NP>
+    NP^NP -> NNP NP^NP|<NNP>
+    NNP -> 'Grace'
+    NP^NP|<NNP> -> NNP POS
+    NNP -> 'Energy'
+    POS -> ''s'
+    NP^PP|<NP^NP> -> CD NP^PP|<NP^NP-CD>
+    CD -> 'seven'
+    NP^PP|<NP^NP-CD> -> NN NNS
+    NN -> 'board'
+    NNS -> 'seats'
+    . -> '.'
+--- recovered after undoing CNF == original: True
+

@@ -1,0 +1,271 @@
+{
+  "config": {
+    "train_frac": 0.9,
+    "max_len": 20,
+    "n_test": 200,
+    "min_count": 2,
+    "horz": 2,
+    "vert": 1,
+    "beam": 0,
+    "backoff": 5.0,
+    "out": "/tmp/r7",
+    "toy": false,
+    "demo": null
+  },
+  "grammar": {
+    "nonterminals": 3006,
+    "binary_rules": 9760,
+    "lexical_rules": 9384,
+    "vocabulary": 5402,
+    "start_symbols": [
+      "ADVP",
+      "FRAG",
+      "NP",
+      "PP",
+      "S",
+      "SBARQ",
+      "SINV",
+      "SQ",
+      "SQ+FRAG^SQ",
+      "X",
+      "X+IN"
+    ]
+  },
+  "parse_failures": 0,
+  "parsed_after_backoff_retry": 14,
+  "coverage_pct": 100.0,
+  "evalb": {
+    "sentences": 154,
+    "labeled_precision": 78.43,
+    "labeled_recall": 78.25,
+    "labeled_f1": 78.34,
+    "unlabeled_precision": 82.27,
+    "unlabeled_recall": 82.08,
+    "unlabeled_f1": 82.18,
+    "complete_match_pct": 25.97,
+    "avg_crossing_brackets": 1.039,
+    "zero_crossing_pct": 62.34,
+    "tagging_accuracy": 91.17
+  },
+  "evalb_per_label": {
+    "NP": {
+      "gold": 751,
+      "pred": 744,
+      "matched": 584,
+      "precision": 78.49,
+      "recall": 77.76,
+      "f1": 78.13
+    },
+    "VP": {
+      "gold": 374,
+      "pred": 375,
+      "matched": 321,
+      "precision": 85.6,
+      "recall": 85.83,
+      "f1": 85.71
+    },
+    "S": {
+      "gold": 241,
+      "pred": 249,
+      "matched": 206,
+      "precision": 82.73,
+      "recall": 85.48,
+      "f1": 84.08
+    },
+    "PP": {
+      "gold": 189,
+      "pred": 195,
+      "matched": 141,
+      "precision": 72.31,
+      "recall": 74.6,
+      "f1": 73.44
+    },
+    "SBAR": {
+      "gold": 54,
+      "pred": 49,
+      "matched": 38,
+      "precision": 77.55,
+      "recall": 70.37,
+      "f1": 73.79
+    },
+    "ADVP": {
+      "gold": 47,
+      "pred": 38,
+      "matched": 25,
+      "precision": 65.79,
+      "recall": 53.19,
+      "f1": 58.82
+    },
+    "ADJP": {
+      "gold": 27,
+      "pred": 31,
+      "matched": 14,
+      "precision": 45.16,
+      "recall": 51.85,
+      "f1": 48.28
+    },
+    "QP": {
+      "gold": 26,
+      "pred": 29,
+      "matched": 16,
+      "precision": 55.17,
+      "recall": 61.54,
+      "f1": 58.18
+    }
+  },
+  "pp_attachment": {
+    "gold_PPs": 189,
+    "PP_span_recall_pct": 74.6,
+    "attachment_category_accuracy_given_span_pct": 77.3,
+    "NP_vs_VP_attachment_accuracy_pct": 81.51,
+    "spurious_predicted_PPs": 54,
+    "confusion_gold_vs_pred": {
+      "NP->NP": 52,
+      "NP->SPAN-MISSED": 18,
+      "NP->VP": 10,
+      "OTHER->NP": 6,
+      "OTHER->OTHER": 12,
+      "OTHER->SPAN-MISSED": 6,
+      "OTHER->VP": 3,
+      "VP->NP": 12,
+      "VP->OTHER": 1,
+      "VP->SPAN-MISSED": 24,
+      "VP->VP": 45
+    },
+    "error_examples": [
+      {
+        "sentence": "The ban on cross-border movement was imposed last month after a massive exodus of emigres to West Germany .",
+        "pp": "to West Germany",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Health officials plan to extend a moratorium on federal funding of research involving fetal-tissue transplants .",
+        "pp": "of research involving fetal-tissue transplants",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "House-Senate conferees approved major portions of a package for more than $ 500 million in economic aid for Poland .",
+        "pp": "for Poland",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Guerrilla leaders said Pretoria was attempting to sabotage next week 's elections in Namibia .",
+        "pp": "in Namibia",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Beijing 's rulers complained to the former president about U.S. `` interference '' in China 's domestic affairs .",
+        "pp": "about U.S. interference in China 's domestic affairs",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "The airline is attempting to show that Israel and West Germany warned the U.S. about the impending attack .",
+        "pp": "about the impending attack",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Sales rose 11 % to 292.32 billion yen from 263.07 billion yen .",
+        "pp": "from 263.07 billion yen",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Net income surged 31 % to 7.63 billion yen from 5.82 billion yen .",
+        "pp": "from 5.82 billion yen",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Net is expected to rise to 17 billion yen from 12.82 billion yen a year earlier .",
+        "pp": "from 12.82 billion yen a year earlier",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Takeover experts said they doubted the financier would make a bid by himself .",
+        "pp": "by himself",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Bears have targeted Columbia 's stock because of the thrift 's exposure to the shaky junk market .",
+        "pp": "to the shaky junk market",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "The Spiegel family has 25 % of the common and 75 % of the votes .",
+        "pp": "of the votes",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Metallgesellschaft AG said it agreed to acquire 51 % of Lentjes AG from the Ferdinand Lentjes Foundation .",
+        "pp": "from the Ferdinand Lentjes Foundation",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "The sale comes in place of a planned initial public offering of Lentjes stock .",
+        "pp": "of a planned initial public offering of Lentjes stock",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "The spokesman said it is the first early retirement plan offered under its two-year cost-control strategy .",
+        "pp": "under its two-year cost-control strategy",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "This year 's results included a gain of $ 70.2 million on the disposal of seafood operations .",
+        "pp": "on the disposal of seafood operations",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Ralston said its Eveready battery unit was hurt by continuing economic problems in South America .",
+        "pp": "in South America",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "The Soviet Union wants much of it delivered by January , which would be a strain in most years .",
+        "pp": "in most years",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "Similar levels hamstrung barge shipments last year in the wake of the worst drought in 50 years .",
+        "pp": "in the wake of the worst drought in 50 years",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "January platinum was down $ 5.70 an ounce at $ 494.50 .",
+        "pp": "at $ 494.50",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      },
+      {
+        "sentence": "The analyst noted that also inherent in all metal markets was a sympathetic reaction to stocks .",
+        "pp": "to stocks",
+        "gold_attachment": "NP",
+        "predicted_attachment": "VP"
+      },
+      {
+        "sentence": "Trinity said it plans to begin delivery in the first quarter of next year .",
+        "pp": "in the first quarter of next year",
+        "gold_attachment": "VP",
+        "predicted_attachment": "NP"
+      }
+    ]
+  },
+  "parse_seconds": 23.4
+}
